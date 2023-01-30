@@ -5,9 +5,9 @@ const { WebClient, LogLevel } = require('@slack/web-api');
 // Define the basic settings
 const username = 'Päivän parhaat';
 let emoji = ':nerd_face';
-const channelId = 'C021WNBS5S4'; // #random
+// const channelId = 'C021WNBS5S4'; // #random
 // const channelId = 'C02BQRTKEJ1'; // #slackbot-test
-// const channelId = 'C02BXP7S64U'; // #slackbot-dev
+const channelId = 'C02BXP7S64U'; // #slackbot-dev
 
 // For translating the weekday to Finnish
 const weekdays = {
@@ -21,7 +21,8 @@ const weekdays = {
 };
 
 const getNamesOfDate = async (thisDate) => {
-  const url = `https://api-the-great.herokuapp.com/api/v1/nameday?date=${thisDate}&fi=1&se=1&ox=1`;
+  // const url = `https://api-the-great.herokuapp.com/api/v1/nameday?date=${thisDate}&fi=1&se=1&ox=1`;
+  const url = `https://donvvl3uq4h6azzy6jotq6ya3m0nflel.lambda-url.eu-north-1.on.aws/?date=${thisDate}&fi=1&se=1&ox=1`;
   const config = {
     headers: {
       'x-api-key': process.env.API_KEY,
