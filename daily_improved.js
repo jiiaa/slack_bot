@@ -5,9 +5,23 @@ const { WebClient, LogLevel } = require('@slack/web-api');
 // Define the basic settings
 const username = 'Päivän parhaat';
 let emoji = ':nerd_face';
-// const channelId = 'C021WNBS5S4'; // #random
-// const channelId = 'C02BQRTKEJ1'; // #slackbot-test
-const channelId = 'C02BXP7S64U'; // #slackbot-dev
+const channelId = 'C021WNBS5S4'; // #random
+//  const channelId = 'C02BQRTKEJ1'; // #slackbot-test
+// const channelId = 'C02BXP7S64U'; // #slackbot-dev
+
+// Special dates
+const specialDates = {
+  '0101': 'Hyvää Uutta Vuotta :tada: :dizzy:',
+  '1402': 'Ihanaa Ystävänpäivää :pink_heart:',
+  '0104': 'Hauskaa Aprillipäivää :upside_down_face:',
+  '0105': 'Glada Vappen :confetti_ball: :clinking_glasses:',
+  '0316': 'Hyvää Nimipäivää, Ilkka :tada:',
+  '0605': 'Äitienpäivä :heart:',
+  '0729': 'Hyvää Nimipäivää, Olli :tada:',
+  '1005': 'Isänpäivä :heart:',
+  '0612': 'Itsenäisyyspäivä :flag-fi:',
+  '2412': 'Hyvää Joulua :christmas_tree: :gift: :santa:',
+};
 
 // For translating the weekday to Finnish
 const weekdays = {
@@ -31,7 +45,7 @@ const getNamesOfDate = async (thisDate) => {
 
   try {
     const res = await axios.get(url, config);
-    return res.data;
+    return JSON.parse(res.data.body);
   } catch (err) {
     console.error('error:', err);
   }
@@ -86,7 +100,7 @@ const dailySlackBot = async () => {
   const endOfYear = new Date(year, 11, 31, 23, 59, 59);
 
   // Count the serial number of today and number of days in this year
-  const serialOfDay = Math.floor((date_obj - startOfYear) / 86400000);
+  const serialOfDay = Math.floor((date_obj - startOfYear) / 86400000 + 1);
   const daysInYear = Math.floor((endOfYear - startOfYear) / 86400000 + 1);
 
   // Build the text string
@@ -127,17 +141,17 @@ const dailySlackBot = async () => {
   }
 
   // Check if it is a special day
-  // const specialNote = specialDates[today];
-  // let specialAttachment = {};
-  // if (specialNote) {
-  //   specialAttachment = {
-  //     mrkdwn_in: ['text'],
-  //     color: '#0021FF',
-  //     title: 'Hox!',
-  //     text: specialNote,
-  //   };
-  // }
-  // attachments.push(specialAttachment);
+  const specialNote = specialDates[today];
+  let specialAttachment = {};
+  if (specialNote) {
+    specialAttachment = {
+      mrkdwn_in: ['text'],
+      color: '#0021FF',
+      title: 'Hox!',
+      text: specialNote,
+    };
+  }
+  attachments.push(specialAttachment);
 
   const chuckNorris = await getDailyChuck();
   attachments.push(chuckNorris);
