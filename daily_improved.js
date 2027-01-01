@@ -21,8 +21,8 @@ const weekdays = {
 };
 
 const getNamesOfDate = async (thisDate) => {
-  // const url = `https://api-the-great.herokuapp.com/api/v1/nameday?date=${thisDate}&fi=1&se=1&ox=1`;
-  const url = `https://donvvl3uq4h6azzy6jotq6ya3m0nflel.lambda-url.eu-north-1.on.aws/?date=${thisDate}&fi=1&se=1&ox=1`;
+  const baseUrl = process.env.NAMEDAY_API_URL;
+  const url = `${baseUrl}?date=${thisDate}&fi=1&se=1&ox=0`;
   const config = {
     headers: {
       'x-api-key': process.env.API_KEY,
@@ -47,24 +47,6 @@ const getDailyChuck = async () => {
       text: res.data.value,
     };
     return chuck;
-  } catch (err) {
-    console.error(err);
-    return {};
-  }
-};
-
-const getDailyTrump = async () => {
-  try {
-    const res = await axios.get(
-      'https://api.whatdoestrumpthink.com/api/v1/quotes/random'
-    );
-    const trump = {
-      mrkdwn_in: ['text'],
-      color: '#3e3e3e',
-      title: 'Daily Donald Trump :sheep:',
-      text: res.data.message,
-    };
-    return trump;
   } catch (err) {
     console.error(err);
     return {};
@@ -159,9 +141,6 @@ const dailySlackBot = async () => {
 
   const chuckNorris = await getDailyChuck();
   attachments.push(chuckNorris);
-
-  const donaldTrump = await getDailyTrump();
-  attachments.push(donaldTrump);
 
   sendMessage(text, attachments);
 };
