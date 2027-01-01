@@ -12,10 +12,10 @@ jobs:
   post_names_of_the_day:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
-      - uses: actions/setup-node@v1
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: '22.x'
+          node-version: '24.x'
       - name: create .env file
         run: |
           touch .env
