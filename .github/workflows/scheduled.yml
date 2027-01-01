@@ -3,6 +3,7 @@ name: Daily name day Slack bot
 on:
   schedule:
     - cron: '45 04 * * *'
+  workflow_dispatch:
   # push:
   #   branches:
   #     - master
@@ -23,6 +24,8 @@ jobs:
           echo SLACK_BOT_TOKEN = ${{ secrets.SLACK_BOT_TOKEN }} >> .env
           echo \n >> .env
           echo API_KEY = ${{ secrets.API_KEY }} >> .env
+          echo \n >> .env
+          echo NAMEDAY_API_URL = ${{ secrets.NAMEDAY_API_URL }} >> .env
           echo \n >> .env
       - name: npm install
         run: npm install
